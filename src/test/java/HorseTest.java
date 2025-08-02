@@ -1,4 +1,4 @@
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -6,10 +6,17 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
 class HorseTest {
+
+    public static double getRandomDouble() {
+        double min = 0.1;
+        double max = Double.MAX_VALUE;
+        return (Math.random() * (max - min)) + min;
+    }
 
     @Test
     public void givenNullValue_whenNewHorse_thenThrowIllegalArgumentException() {
@@ -18,7 +25,9 @@ class HorseTest {
         double speed = getRandomDouble();
         double distance = getRandomDouble();
         //when then
-        assertThrows(IllegalArgumentException.class, () -> {new Horse(nullName, speed, distance);});
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Horse(nullName, speed, distance);
+        });
     }
 
     @Test
@@ -31,6 +40,7 @@ class HorseTest {
         //when
         String actual = null;
         try {
+            //noinspection ConstantValue
             new Horse(nullName, speed, distance);
         } catch (Exception e) {
             actual = e.getMessage();
@@ -46,7 +56,9 @@ class HorseTest {
         double speed = getRandomDouble();
         double distance = getRandomDouble();
         //when then
-        assertThrows(IllegalArgumentException.class, () -> {new Horse(arguments, speed, distance);});
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Horse(arguments, speed, distance);
+        });
     }
 
     @Test
@@ -74,7 +86,9 @@ class HorseTest {
         String name = "name";
         double distance = getRandomDouble();
         //when then
-        assertThrows(IllegalArgumentException.class, () -> {new Horse(name, arguments, distance);});
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Horse(name, arguments, distance);
+        });
     }
 
     @Test
@@ -102,7 +116,9 @@ class HorseTest {
         String name = "name";
         double speed = getRandomDouble();
         //when then
-        assertThrows(IllegalArgumentException.class, () -> {new Horse(name, speed, arguments);});
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Horse(name, speed, arguments);
+        });
     }
 
     @Test
@@ -162,7 +178,6 @@ class HorseTest {
         assertEquals(expected, actual);
     }
 
-
     @Test
     public void givenHorse_whenCallMove_thenGetRandomDoubleMethodWithParametersIsCalled() {
         //given
@@ -172,7 +187,7 @@ class HorseTest {
         Horse horse = new Horse(name, speed, distance);
         double min = 0.2;
         double max = 0.9;
-        try(MockedStatic<Horse> mockedHorse = Mockito.mockStatic(Horse.class)) {
+        try (MockedStatic<Horse> mockedHorse = Mockito.mockStatic(Horse.class)) {
             double randomDouble = 0.7;
             mockedHorse.when(() -> Horse.getRandomDouble(min, max)).thenReturn(randomDouble);
             //when
@@ -191,7 +206,7 @@ class HorseTest {
         Horse horse = new Horse(name, speed, distance);
         double min = 0.2;
         double max = 0.9;
-        try(MockedStatic<Horse> mockedHorse = Mockito.mockStatic(Horse.class)) {
+        try (MockedStatic<Horse> mockedHorse = Mockito.mockStatic(Horse.class)) {
             double randomDouble = 0.7;
             double expected = distance + speed * randomDouble;
             mockedHorse.when(() -> Horse.getRandomDouble(min, max)).thenReturn(randomDouble);
@@ -201,11 +216,5 @@ class HorseTest {
             double actual = horse.getDistance();
             assertEquals(expected, actual, 1e-2);
         }
-    }
-
-    public static double getRandomDouble() {
-        double min = 0.1;
-        double max = Double.MAX_VALUE;
-        return (Math.random() * (max - min)) + min;
     }
 }

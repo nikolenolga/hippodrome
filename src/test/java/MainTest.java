@@ -1,7 +1,8 @@
 import org.junit.jupiter.api.Disabled;
+
 import java.time.Duration;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTimeout;
 
 class MainTest {
 

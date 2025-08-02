@@ -11,6 +11,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HippodromeTest {
 
+    public static double getRandomDouble() {
+        double min = 0.1;
+        double max = Double.MAX_VALUE;
+        return (Math.random() * (max - min)) + min;
+    }
+
     @Test
     public void givenNullValue_whenNewHippodrome_thenThrowIllegalArgumentException() {
         //given
@@ -99,7 +105,7 @@ class HippodromeTest {
         //when
         Horse winner = hippodrome.getWinner();
         //then
-        horses.forEach(horse ->  assertTrue(winner.getDistance() >= horse.getDistance()));
+        horses.forEach(horse -> assertTrue(winner.getDistance() >= horse.getDistance()));
     }
 
     @Test
@@ -117,11 +123,5 @@ class HippodromeTest {
         Horse actual = hippodrome.getWinner();
         //then
         assertEquals(expected, actual);
-    }
-
-    public static double getRandomDouble() {
-        double min = 0.1;
-        double max = Double.MAX_VALUE;
-        return (Math.random() * (max - min)) + min;
     }
 }
